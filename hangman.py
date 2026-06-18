@@ -1,31 +1,17 @@
 import random
+import json
+from pathlib import Path
+
+BASR_DIR = Path(__file__).parent
+
+with open(BASR_DIR / "itemlist.json") as file:
+    itemlist = json.load(file)
 
 class Hangman:
     
-    def __init__(self, name):
+    def __init__(self, name, items):
         self.name = name
-        self.wordlist =[
-            "python",
-            "java",
-            "kotlin",
-            "swift",
-            "variable",
-            "function",
-            "object",
-            "class",
-            "inheritance",
-            "composition",
-            "encapsulation",
-            "polymorphism",
-            "abstraction",
-            "algorithm",
-            "recursion",
-            "iteration",
-            "syntax",
-            "compiler",
-            "interpreter",
-            "debugger"
-            ]
+        self.wordlist = items
         self.score = {
             'wins' : 0,
             'loss': 0
@@ -96,7 +82,7 @@ class Hangman:
             self.is_game_over = True
                 
     def greet(self):
-        print(f'Hello {self.name} \nThis is hangman \nYou have 7 lives\nGuess all tge letters of the word before you run out of lives')
+        print(f'Hello {self.name} \nThis is hangman \nYou have 7 lives\nGuess all the letters of the word before you run out of lives')
                 
     def run(self):
         self.setup()
@@ -119,5 +105,5 @@ class Hangman:
         print(self.score)
             
 name = input('Enter your name: ')
-game = Hangman(name)
+game = Hangman(name, itemlist)
 game.play()
